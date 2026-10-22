@@ -313,30 +313,20 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <section className="sponsors-section" id="sponsors" aria-label={t(c.sponsors.label, locale)}>
         <div className="sponsors-wrap">
           {[
-            // Four sponsors are too few to loop without the repeat showing, so they sit still.
-            { label: t(c.sponsors.sponsors, locale), logos: SPONSORS, tier: "lead", scroll: false },
-            { label: t(c.sponsors.partners, locale), logos: PARTNERS, tier: "support", scroll: true },
+            { label: t(c.sponsors.sponsors, locale), logos: SPONSORS, tier: "lead" },
+            { label: t(c.sponsors.partners, locale), logos: PARTNERS, tier: "support" },
           ].map((row) => (
-            <div className={`sp-row sp-${row.tier}${row.scroll ? "" : " sp-still"}`} key={row.tier}>
+            <div className={`sp-row sp-${row.tier}`} key={row.tier}>
               <p className="sp-label" data-pop="">{row.label}</p>
-              {/* Six identical sets; the track travels -50%, so set four lands
-                  where set one began and the loop never shows a seam. Only the
-                  first set is read out; the repeats are decoration. */}
-              <div className="sp-marquee" data-pop="">
-                <div className="sp-track">
-                  {Array.from({ length: row.scroll ? 6 : 1 }, (_, copy) => (
-                    <ul className="sp-set" key={copy} aria-hidden={copy > 0 || undefined}>
-                      {row.logos.map((logo) => (
-                        // Width scales with the square root of the aspect ratio, so a
-                        // wide wordmark and a square crest cover about the same area.
-                        <li key={logo.src} style={{ width: `calc(var(--sp-size) * ${Math.sqrt(logo.w / logo.h).toFixed(3)})` }}>
-                          <Image src={logo.src} alt={copy > 0 ? "" : logo.name} width={logo.w} height={logo.h} sizes="240px" />
-                        </li>
-                      ))}
-                    </ul>
-                  ))}
-                </div>
-              </div>
+              <ul className="sp-logos" data-stagger="">
+                {row.logos.map((logo) => (
+                  // Width scales with the square root of the aspect ratio, so a
+                  // wide wordmark and a square crest cover about the same area.
+                  <li key={logo.src} style={{ width: `calc(var(--sp-size) * ${Math.sqrt(logo.w / logo.h).toFixed(3)})` }}>
+                    <Image src={logo.src} alt={logo.name} width={logo.w} height={logo.h} sizes="240px" />
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

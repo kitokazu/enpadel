@@ -1010,46 +1010,17 @@ picture { display: contents; }
   color: var(--gold-light);
   line-height: 1.9;
 }
-.sp-lead    { --sp-size: 5.6rem; }
-.sp-support { --sp-size: 4.2rem; }
-/* Each tier drifts on its own, in opposite directions, through a window that
-   feathers out at both ends. Same loop as the photo marquee: identical sets,
-   track travels -50%. Spacing is a right margin on every logo, never a flex
-   gap, so every set is the same width and the seam stays invisible. */
-.sp-marquee {
-  overflow: hidden;
-  min-width: 0;
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-.sp-track {
+.sp-lead    { --sp-size: 5.6rem; --sp-gap: min(4.4rem, 4vw); } /* gap gives way so the four sponsors keep to one row */
+.sp-support { --sp-size: 4.2rem; --sp-gap: 3.2rem; }
+.sp-logos {
+  list-style: none;
   display: flex;
-  width: max-content;
-  animation: marquee-drift var(--sp-speed) linear infinite;
-  will-change: transform;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem var(--sp-gap);
 }
-.sp-support .sp-track { animation-direction: reverse; }
-.sp-marquee:hover .sp-track { animation-play-state: paused; }
-/* The gap gives way toward tablet so all four sponsors keep to one row. */
-.sp-lead    { --sp-gap: min(4.4rem, 4vw); }
-.sp-support { --sp-gap: 3.2rem; --sp-speed: 64s; }
-.sp-set { list-style: none; display: flex; align-items: center; flex: none; }
-.sp-set li { flex: none; margin-right: var(--sp-gap); }
-.sp-set img { display: block; width: 100%; height: auto; }
-
-/* A tier too short to loop: one set, no feather, wrapping if it must. */
-.sp-still .sp-track { animation: none; width: auto; }
-.sp-still .sp-marquee { mask-image: none; -webkit-mask-image: none; margin: 0; }
-.sp-still .sp-set { flex: 1; flex-wrap: wrap; row-gap: 2rem; }
-.sp-still .sp-set li:last-child { margin-right: 0; }
-
-/* Motion-sensitive visitors get one still, wrapping row per tier. */
-@media (prefers-reduced-motion: reduce) {
-  .sp-track { animation: none; width: auto; }
-  .sp-marquee { mask-image: none; -webkit-mask-image: none; }
-  .sp-set { flex: 1; flex-wrap: wrap; row-gap: 2rem; }
-  .sp-set[aria-hidden] { display: none; }
-}
+.sp-logos li { flex: none; max-width: 100%; }
+.sp-logos img { display: block; width: 100%; height: auto; }
 
 /* ─── PAST EVENTS ────────────────────────────── */
 .past-wrap {
@@ -1448,11 +1419,8 @@ html:lang(ja) {
   .sp-lead    { --sp-size: 3.2rem; }
   .sp-support { --sp-size: 2.7rem; }
   .sp-lead, .sp-support { --sp-gap: 2.4rem; }
-  /* Full-bleed on a phone: the strip runs edge to edge under the label. */
-  .sp-marquee { margin: 0 -6vw; }
   /* The four sponsors share one row, spread to the column edges. */
-  .sp-still .sp-set { justify-content: space-between; column-gap: 1.2rem; }
-  .sp-still .sp-set li { margin-right: 0; }
+  .sp-lead .sp-logos { justify-content: space-between; column-gap: 1.2rem; }
   footer { padding: 4rem 6vw 2.5rem; }
 
   h2 { font-size: clamp(2.6rem, 11vw, 4rem); }
