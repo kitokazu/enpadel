@@ -324,10 +324,17 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <p className="sp-label" data-pop="">{row.label}</p>
               <ul className="sp-logos" data-stagger="">
                 {row.logos.map((logo) => (
-                  // Width scales with the square root of the aspect ratio, so a
-                  // wide wordmark and a square crest cover about the same area.
-                  <li key={logo.src} style={{ width: `calc(var(--sp-size) * ${Math.sqrt(logo.w / logo.h).toFixed(3)})` }}>
-                    <Image src={logo.src} alt={logo.name} width={logo.w} height={logo.h} sizes="240px" />
+                  <li key={logo.src}>
+                    {/* Width scales with the square root of the aspect ratio, so a
+                        wide wordmark and a square crest cover about the same area. */}
+                    <Image
+                      src={logo.src}
+                      alt={logo.name}
+                      width={logo.w}
+                      height={logo.h}
+                      sizes="240px"
+                      style={{ width: `calc(var(--sp-size) * ${Math.sqrt(logo.w / logo.h).toFixed(3)})` }}
+                    />
                   </li>
                 ))}
               </ul>

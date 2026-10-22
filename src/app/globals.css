@@ -996,33 +996,40 @@ picture { display: contents; }
    inked in the site green (see public/sponsors) so they read on cream. */
 .sponsors-wrap { max-width: 1200px; margin: 0 auto; }
 .sponsors-head { margin-bottom: clamp(2.5rem, 5vh, 4rem); }
-.sp-row {
-  display: grid;
-  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
-  gap: 1.5rem 2rem;
-  align-items: center;
-  padding: 2.4rem 0;
-  border-bottom: 1px solid var(--rule-cream);
-}
-.sponsors-head + .sp-row { border-top: 1px solid var(--rule-cream); }
+/* Each tier is a grid of equal hairline cells, so every logo gets the same
+   frame regardless of its shape, and the tiers differ by cell size. */
+.sp-row + .sp-row { margin-top: clamp(3rem, 6vh, 4rem); }
 .sp-label {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
   font-size: var(--t-label);
   letter-spacing: var(--tr-label);
   text-transform: uppercase;
   color: var(--gold-cream);
   line-height: 1.9;
 }
-.sp-lead    { --sp-size: 5.6rem; --sp-gap: min(4.4rem, 4vw); } /* gap gives way so the four sponsors keep to one row */
-.sp-support { --sp-size: 4.2rem; --sp-gap: 3.2rem; }
+.sp-label::after { content: ""; flex: 1; height: 1px; background: var(--rule-cream); }
+.sp-lead    { --sp-cols: 4; --sp-cell: 13rem; --sp-size: 6rem; }
+.sp-support { --sp-cols: 6; --sp-cell: 9.5rem; --sp-size: 4rem; }
 .sp-logos {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2rem var(--sp-gap);
+  display: grid;
+  grid-template-columns: repeat(var(--sp-cols), minmax(0, 1fr));
+  border-top: 1px solid var(--rule-cream);
+  border-left: 1px solid var(--rule-cream);
 }
-.sp-logos li { flex: none; max-width: 100%; }
-.sp-logos img { display: block; width: 100%; height: auto; }
+.sp-logos li {
+  height: var(--sp-cell);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--rule-cream);
+  border-bottom: 1px solid var(--rule-cream);
+}
+.sp-logos img { display: block; max-width: 100%; height: auto; }
 
 /* ─── PAST EVENTS ────────────────────────────── */
 .past-wrap {
@@ -1417,12 +1424,8 @@ html:lang(ja) {
   .past-section,
   .contact-section { padding: clamp(4.5rem, 10vh, 6rem) 6vw; }
   .ig-section { padding: clamp(4.5rem, 9vh, 6rem) 6vw; }
-  .sp-row { grid-template-columns: 1fr; padding: 2rem 0; }
-  .sp-lead    { --sp-size: 3.2rem; }
-  .sp-support { --sp-size: 2.7rem; }
-  .sp-lead, .sp-support { --sp-gap: 2.4rem; }
-  /* The four sponsors share one row, spread to the column edges. */
-  .sp-lead .sp-logos { justify-content: space-between; column-gap: 1.2rem; }
+  .sp-lead    { --sp-cols: 2; --sp-cell: 9.5rem; --sp-size: 4.6rem; }
+  .sp-support { --sp-cols: 3; --sp-cell: 6.5rem; --sp-size: 2.8rem; }
   footer { padding: 4rem 6vw 2.5rem; }
 
   h2 { font-size: clamp(2.6rem, 11vw, 4rem); }
