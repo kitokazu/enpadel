@@ -1382,7 +1382,6 @@ html:lang(ja) {
 :lang(ja) .ev-badge,
 :lang(ja) .ev-meta-item label,
 :lang(ja) .ev-floater-label,
-:lang(ja) .sp-label,
 :lang(ja) .ev-ig-cta,
 :lang(ja) .past-caption-loc,
 :lang(ja) .contact-email-label,
@@ -1394,9 +1393,11 @@ html:lang(ja) {
 :lang(ja) .btn-solid-green,
 :lang(ja) .btn-outline-cream { text-transform: none; }
 
-/* The language toggle is the exception: JP / EN are Latin either way. */
+/* The language toggle is the exception: JP / EN are Latin either way. So are
+   the sponsor tier labels, which stay in English on /ja. */
 :lang(ja) .lang-toggle,
-:lang(ja) .lang-btn { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.7rem; }
+:lang(ja) .lang-btn,
+:lang(ja) .sp-label { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.7rem; }
 
 /* The burger takes over below 960; leaving the inline links in place just
    overflows the bar. (MobileMenu's own breakpoint is the same 960.) */
