@@ -186,7 +186,7 @@ export const content = {
   },
   sponsors: {
     label: { en: "Partners", ja: "パートナー" },
-    heading: { en: "Supported by", ja: "ご協賛・ご協力" },
+    heading: { en: "Made Possible by", ja: "ご協賛・ご協力" },
     sponsors: { en: "Sponsors", ja: "Sponsors" },
     partners: { en: "Supporting Partners", ja: "Supporting Partners" },
   },
