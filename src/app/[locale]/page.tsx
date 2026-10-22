@@ -22,6 +22,23 @@ const IG_TILES = [
   "/friends/table-web.jpg",
 ];
 
+/** Logo files are trimmed to their artwork; w/h are the PNGs' pixel sizes. */
+type Logo = { src: string; name: string; w: number; h: number };
+const SPONSORS: Logo[] = [
+  { src: "/sponsors/altalist.png", name: "Altalist", w: 800, h: 776 },
+  { src: "/sponsors/rikyu.png", name: "Rikyu", w: 800, h: 752 },
+  { src: "/sponsors/waterdrop.png", name: "Waterdrop", w: 800, h: 359 },
+];
+const PARTNERS: Logo[] = [
+  { src: "/sponsors/padel-tokyo.png", name: "Padel Tokyo", w: 800, h: 446 },
+  { src: "/sponsors/fourth-place.png", name: "Fourth Place Tokyo", w: 800, h: 276 },
+  { src: "/sponsors/fiji-water.png", name: "FIJI Water", w: 800, h: 751 },
+  { src: "/sponsors/lutuvo.png", name: "LUTUVO", w: 800, h: 280 },
+  { src: "/sponsors/little-terrace-deli.png", name: "Little Terrace Deli", w: 800, h: 687 },
+  { src: "/sponsors/hoegaarden.png", name: "Hoegaarden", w: 800, h: 195 },
+  { src: "/sponsors/icelandic-glacial.png", name: "Icelandic Glacial", w: 800, h: 323 },
+];
+
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale: Locale = rawLocale === "ja" ? "ja" : "en";
@@ -289,6 +306,29 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <p className="ev-floater-text">{t(c.event.floater.text, locale)}</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ─── SPONSORS ─── */}
+      <section className="sponsors-section" id="sponsors" aria-label={t(c.sponsors.label, locale)}>
+        <div className="sponsors-wrap">
+          {[
+            { label: t(c.sponsors.sponsors, locale), logos: SPONSORS, tier: "lead" },
+            { label: t(c.sponsors.partners, locale), logos: PARTNERS, tier: "support" },
+          ].map((row) => (
+            <div className={`sp-row sp-${row.tier}`} key={row.tier}>
+              <p className="sp-label" data-pop="">{row.label}</p>
+              <ul className="sp-logos" data-stagger="">
+                {row.logos.map((logo) => (
+                  // Width scales with the square root of the aspect ratio, so a
+                  // wide wordmark and a square crest cover about the same area.
+                  <li key={logo.src} style={{ width: `calc(var(--sp-size) * ${Math.sqrt(logo.w / logo.h).toFixed(3)})` }}>
+                    <Image src={logo.src} alt={logo.name} width={logo.w} height={logo.h} sizes="240px" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 

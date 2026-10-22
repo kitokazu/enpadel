@@ -184,6 +184,11 @@ export const content = {
       },
     },
   },
+  sponsors: {
+    label: { en: "Sponsors & Partners", ja: "協賛・協力" },
+    sponsors: { en: "Sponsors", ja: "協賛" },
+    partners: { en: "Supporting Partners", ja: "協力" },
+  },
   past: {
     label: { en: "Archive", ja: "アーカイブ" },
     heading: { en: "Past Events", ja: "過去のイベント" },
