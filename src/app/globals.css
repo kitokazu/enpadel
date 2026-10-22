@@ -1030,17 +1030,24 @@ picture { display: contents; }
 }
 .sp-support .sp-track { animation-direction: reverse; }
 .sp-marquee:hover .sp-track { animation-play-state: paused; }
-.sp-lead    { --sp-gap: 4.4rem; --sp-speed: 48s; }
+/* The gap gives way toward tablet so all four sponsors keep to one row. */
+.sp-lead    { --sp-gap: min(4.4rem, 4vw); }
 .sp-support { --sp-gap: 3.2rem; --sp-speed: 64s; }
 .sp-set { list-style: none; display: flex; align-items: center; flex: none; }
 .sp-set li { flex: none; margin-right: var(--sp-gap); }
 .sp-set img { display: block; width: 100%; height: auto; }
 
+/* A tier too short to loop: one set, no feather, wrapping if it must. */
+.sp-still .sp-track { animation: none; width: auto; }
+.sp-still .sp-marquee { mask-image: none; -webkit-mask-image: none; margin: 0; }
+.sp-still .sp-set { flex: 1; flex-wrap: wrap; row-gap: 2rem; }
+.sp-still .sp-set li:last-child { margin-right: 0; }
+
 /* Motion-sensitive visitors get one still, wrapping row per tier. */
 @media (prefers-reduced-motion: reduce) {
   .sp-track { animation: none; width: auto; }
   .sp-marquee { mask-image: none; -webkit-mask-image: none; }
-  .sp-set { flex-wrap: wrap; row-gap: 2rem; }
+  .sp-set { flex: 1; flex-wrap: wrap; row-gap: 2rem; }
   .sp-set[aria-hidden] { display: none; }
 }
 
@@ -1438,11 +1445,14 @@ html:lang(ja) {
   .ig-section { padding: clamp(4.5rem, 9vh, 6rem) 6vw; }
   .sponsors-section { padding: 0 6vw clamp(4.5rem, 10vh, 6rem); }
   .sp-row { grid-template-columns: 1fr; padding: 2rem 0; }
-  .sp-lead    { --sp-size: 3.6rem; }
+  .sp-lead    { --sp-size: 3.2rem; }
   .sp-support { --sp-size: 2.7rem; }
   .sp-lead, .sp-support { --sp-gap: 2.4rem; }
   /* Full-bleed on a phone: the strip runs edge to edge under the label. */
   .sp-marquee { margin: 0 -6vw; }
+  /* The four sponsors share one row, spread to the column edges. */
+  .sp-still .sp-set { justify-content: space-between; column-gap: 1.2rem; }
+  .sp-still .sp-set li { margin-right: 0; }
   footer { padding: 4rem 6vw 2.5rem; }
 
   h2 { font-size: clamp(2.6rem, 11vw, 4rem); }
