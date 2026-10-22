@@ -28,6 +28,7 @@ const SPONSORS: Logo[] = [
   { src: "/sponsors/altalist.png", name: "Altalist", w: 800, h: 776 },
   { src: "/sponsors/rikyu.png", name: "Rikyu", w: 800, h: 752 },
   { src: "/sponsors/waterdrop.png", name: "Waterdrop", w: 800, h: 359 },
+  { src: "/sponsors/kuu.png", name: "Kuu", w: 800, h: 785 },
 ];
 const PARTNERS: Logo[] = [
   { src: "/sponsors/padel-tokyo.png", name: "Padel Tokyo", w: 800, h: 446 },
@@ -317,15 +318,24 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           ].map((row) => (
             <div className={`sp-row sp-${row.tier}`} key={row.tier}>
               <p className="sp-label" data-pop="">{row.label}</p>
-              <ul className="sp-logos" data-stagger="">
-                {row.logos.map((logo) => (
-                  // Width scales with the square root of the aspect ratio, so a
-                  // wide wordmark and a square crest cover about the same area.
-                  <li key={logo.src} style={{ width: `calc(var(--sp-size) * ${Math.sqrt(logo.w / logo.h).toFixed(3)})` }}>
-                    <Image src={logo.src} alt={logo.name} width={logo.w} height={logo.h} sizes="240px" />
-                  </li>
-                ))}
-              </ul>
+              {/* Six identical sets; the track travels -50%, so set four lands
+                  where set one began and the loop never shows a seam. Only the
+                  first set is read out; the repeats are decoration. */}
+              <div className="sp-marquee" data-pop="">
+                <div className="sp-track">
+                  {Array.from({ length: 6 }, (_, copy) => (
+                    <ul className="sp-set" key={copy} aria-hidden={copy > 0 || undefined}>
+                      {row.logos.map((logo) => (
+                        // Width scales with the square root of the aspect ratio, so a
+                        // wide wordmark and a square crest cover about the same area.
+                        <li key={logo.src} style={{ width: `calc(var(--sp-size) * ${Math.sqrt(logo.w / logo.h).toFixed(3)})` }}>
+                          <Image src={logo.src} alt={copy > 0 ? "" : logo.name} width={logo.w} height={logo.h} sizes="240px" />
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
+                </div>
+              </div>
             </div>
           ))}
         </div>
