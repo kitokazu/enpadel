@@ -706,6 +706,7 @@ h2 {
 .padel-section,
 .who-section,
 .event-section,
+.sponsors-section,
 .past-section,
 .contact-section { padding: clamp(6rem, 12vh, 10rem) 5vw; }
 .ig-section { padding: clamp(5rem, 9vh, 7.5rem) 5vw; }
@@ -714,6 +715,7 @@ h2 {
 .padel-section   { background: var(--cream); }
 .who-section     { background: var(--cream-dark); overflow-x: hidden; }
 .event-section   { background: var(--green); }
+.sponsors-section { background: var(--cream); }
 .past-section    { background: var(--green-deep); }
 .ig-section      { background: var(--cream-dark); }
 .contact-section { background: var(--cream); }
@@ -990,24 +992,24 @@ picture { display: contents; }
 .ev-floater-text { font-family: var(--stack-display); font-style: italic; font-size: 1.2rem; line-height: 1.5; color: var(--green); }
 
 /* ─── SPONSORS ───────────────────────────────── */
-/* Continues the event's green and its hairline label/value rows, so the
-   logos read as the event's backers rather than a new chapter. */
-.sponsors-section { background: var(--green); padding: 0 5vw clamp(6rem, 12vh, 10rem); }
+/* A cream band of its own between the two green sections. The logos are
+   inked in the site green (see public/sponsors) so they read on cream. */
 .sponsors-wrap { max-width: 1200px; margin: 0 auto; }
+.sponsors-head { margin-bottom: clamp(2.5rem, 5vh, 4rem); }
 .sp-row {
   display: grid;
   grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
   gap: 1.5rem 2rem;
   align-items: center;
   padding: 2.4rem 0;
-  border-bottom: 1px solid var(--rule-green);
+  border-bottom: 1px solid var(--rule-cream);
 }
-.sp-row:first-child { border-top: 1px solid var(--rule-green); }
+.sponsors-head + .sp-row { border-top: 1px solid var(--rule-cream); }
 .sp-label {
   font-size: var(--t-label);
   letter-spacing: var(--tr-label);
   text-transform: uppercase;
-  color: var(--gold-light);
+  color: var(--gold-cream);
   line-height: 1.9;
 }
 .sp-lead    { --sp-size: 5.6rem; --sp-gap: min(4.4rem, 4vw); } /* gap gives way so the four sponsors keep to one row */
@@ -1411,10 +1413,10 @@ html:lang(ja) {
   .padel-section,
   .who-section,
   .event-section,
+  .sponsors-section,
   .past-section,
   .contact-section { padding: clamp(4.5rem, 10vh, 6rem) 6vw; }
   .ig-section { padding: clamp(4.5rem, 9vh, 6rem) 6vw; }
-  .sponsors-section { padding: 0 6vw clamp(4.5rem, 10vh, 6rem); }
   .sp-row { grid-template-columns: 1fr; padding: 2rem 0; }
   .sp-lead    { --sp-size: 3.2rem; }
   .sp-support { --sp-size: 2.7rem; }

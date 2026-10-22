@@ -310,8 +310,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       </section>
 
       {/* ─── SPONSORS ─── */}
-      <section className="sponsors-section" id="sponsors" aria-label={t(c.sponsors.label, locale)}>
+      <section className="sponsors-section" id="sponsors">
         <div className="sponsors-wrap">
+          <div className="sponsors-head">
+            {label(t(c.sponsors.label, locale))}
+            <Heading html={t(c.sponsors.heading, locale)} />
+          </div>
           {[
             { label: t(c.sponsors.sponsors, locale), logos: SPONSORS, tier: "lead" },
             { label: t(c.sponsors.partners, locale), logos: PARTNERS, tier: "support" },

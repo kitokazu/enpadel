@@ -185,7 +185,8 @@ export const content = {
     },
   },
   sponsors: {
-    label: { en: "Sponsors & Partners", ja: "協賛・協力" },
+    label: { en: "Partners", ja: "パートナー" },
+    heading: { en: "Supported by", ja: "ご協賛・ご協力" },
     sponsors: { en: "Sponsors", ja: "Sponsors" },
     partners: { en: "Supporting Partners", ja: "Supporting Partners" },
   },
