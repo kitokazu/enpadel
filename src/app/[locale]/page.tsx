@@ -33,10 +33,10 @@ const SPONSORS: Logo[] = [
 const PARTNERS: Logo[] = [
   { src: "/sponsors/padel-tokyo.png", name: "Padel Tokyo", w: 800, h: 446 },
   { src: "/sponsors/fourth-place.png", name: "Fourth Place Tokyo", w: 800, h: 276 },
-  { src: "/sponsors/fiji-water.png", name: "FIJI Water", w: 800, h: 751 },
   { src: "/sponsors/lutuvo.png", name: "LUTUVO", w: 800, h: 280 },
-  { src: "/sponsors/little-terrace-deli.png", name: "Little Terrace Deli", w: 800, h: 687 },
+  { src: "/sponsors/fiji-water.png", name: "FIJI Water", w: 800, h: 751 },
   { src: "/sponsors/icelandic-glacial.png", name: "Icelandic Glacial", w: 800, h: 323 },
+  { src: "/sponsors/little-terrace-deli.png", name: "Little Terrace Deli", w: 800, h: 687 },
 ];
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
