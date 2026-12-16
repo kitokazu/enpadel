@@ -82,10 +82,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     {
       // DJ dead centre — the CTA drops to the lower left and keeps him clear.
       variant: "left-low",
-      eyebrow: t(c.event.badge, locale),
-      titleHtml: t(c.hero.card.nameHtml, locale),
-      sub: t(c.hero.card.meta, locale),
-      cta: { label: t(c.hero.card.cta, locale), href: "#event" },
+      eyebrow: t(c.ig.label, locale),
+      titleHtml: t(c.ig.headlineHtml, locale),
+      cta: { label: t(c.hero.igCta, locale), href: "#community" },
     },
   ];
 
@@ -108,7 +107,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <ul className="nav-center">
           <li data-nav-item=""><a href="#padel">{t(c.nav.links.padel, locale)}</a></li>
           <li data-nav-item=""><a href="#who">{t(c.nav.links.who, locale)}</a></li>
-          <li data-nav-item=""><a href="#event">{t(c.nav.links.events, locale)}</a></li>
+          <li data-nav-item=""><a href="#past">{t(c.nav.links.events, locale)}</a></li>
           <li data-nav-item=""><a href="#contact">{t(c.nav.links.contact, locale)}</a></li>
         </ul>
         <div className="nav-right" data-nav-item="">
@@ -235,80 +234,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      {/* ─── NEXT EVENT ─── */}
-      <section className="event-section" id="event">
-        <div className="event-wrap">
-          <div className="event-top grid-2">
-            <div>
-              <div className="ev-badge" data-pop="">
-                <div className="ev-dot" />
-                <span>{t(c.event.badge, locale)}</span>
-              </div>
-              <Heading html={t(c.event.headingHtml, locale)} />
-              <p className="ev-name" data-pop="">{t(c.event.name, locale)}</p>
-              <p className="ev-desc" data-pop="">{t(c.event.desc, locale)}</p>
-            </div>
-
-            <div>
-              <div className="ev-meta" data-stagger="">
-                <div className="ev-meta-item">
-                  <label>{t(c.event.meta.eventName.label, locale)}</label>
-                  <p>{t(c.event.meta.eventName.value, locale)}</p>
-                </div>
-                <div className="ev-meta-item">
-                  <label>{t(c.event.meta.date.label, locale)}</label>
-                  <p>{t(c.event.meta.date.value, locale)}</p>
-                </div>
-                <div className="ev-meta-item">
-                  <label>{t(c.event.meta.location.label, locale)}</label>
-                  <p>
-                    <a
-                      href="https://maps.app.goo.gl/oLPtnYDY9ZTZaxwB7"
-                      target="_blank"
-                      rel="noopener"
-                      className="ev-location-link"
-                    >
-                      {t(c.event.meta.location.value, locale)}
-                    </a>
-                  </p>
-                </div>
-              </div>
-
-              <div className="ev-cta-row" data-pop="">
-                <a href="#contact" className="btn-cream" data-magnet="">
-                  {t(c.contact.label, locale)}
-                </a>
-                <a href="https://instagram.com/enpadel" className="ev-ig-cta" target="_blank" rel="noopener">
-                  <InstagramIcon size={15} strokeWidth={1.5} />
-                  <span>{t(c.event.igCta, locale)}</span>
-                </a>
-              </div>
-              <p className="ev-collab" data-pop="">{t(c.event.collab, locale)}</p>
-            </div>
-          </div>
-
-          <div className="ev-visual">
-            <div className="ev-photo-frame framed" data-wipe="left">
-              <div className="par" data-parallax="30">
-                <Image
-                  src="/dj.jpg"
-                  alt=""
-                  fill
-                  sizes="(max-width: 860px) 100vw, 90vw"
-                  className="ev-photo"
-                />
-              </div>
-            </div>
-            {/* Anchored over the corner on desktop; a caption underneath on a
-                phone, where overlapping the photo just hides both. */}
-            <div className="ev-floater" data-pop="">
-              <p className="ev-floater-label">{t(c.event.floater.label, locale)}</p>
-              <p className="ev-floater-text">{t(c.event.floater.text, locale)}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ─── SPONSORS ─── */}
       <section className="sponsors-section" id="sponsors">
         <div className="sponsors-wrap">
@@ -355,7 +280,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <span className="past-caption-name">{t(c.past.captionName, locale)}</span>
               <span className="past-caption-loc">{t(c.past.captionLoc, locale)}</span>
             </div>
-            <a href="#event" className="btn-outline-cream" data-pop="">
+            <a
+              href="https://instagram.com/enpadel"
+              className="btn-outline-cream"
+              target="_blank"
+              rel="noopener"
+              data-pop=""
+            >
               {t(c.past.cta, locale)}
             </a>
           </div>
@@ -443,7 +374,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             <h4>{t(c.footer.nav, locale)}</h4>
             <a href="#padel">{t(c.footer.navLinks.padel, locale)}</a>
             <a href="#who">{t(c.footer.navLinks.who, locale)}</a>
-            <a href="#event">{t(c.footer.navLinks.events, locale)}</a>
             <a href="#past">{t(c.footer.navLinks.pastEvents, locale)}</a>
             <a href="#contact">{t(c.footer.navLinks.contact, locale)}</a>
           </div>

@@ -23,27 +23,6 @@ export const content = {
     },
     igCta: { en: "Follow Us on Instagram", ja: "Instagramでフォロー" },
     scroll: { en: "Scroll", ja: "スクロール" },
-    card: {
-      label: { en: "Next Event", ja: "次のイベント" },
-      name: {
-        en: "Fourth Place Tokyo × EnPadel",
-        ja: "Fourth Place Tokyo × EnPadel",
-      },
-      /* Stacked lockup: name / × / name, with the × set as a divider. */
-      nameHtml: {
-        en: 'Fourth Place Tokyo<span class="svh-x">×</span>EnPadel',
-        ja: 'Fourth Place Tokyo<span class="svh-x">×</span>EnPadel',
-      },
-      meta: {
-        en: "@Padel Tokyo · 11/8",
-        ja: "@パデル東京・11月8日",
-      },
-      desc: {
-        en: "A curated padel & music experience.<br/>Sport, community and connection in one afternoon.",
-        ja: "パデルと音楽が融合した特別な体験。<br/>スポーツ、コミュニティ、そしてつながり。",
-      },
-      cta: { en: "View Details", ja: "詳細を見る" },
-    },
   },
   concept: {
     label: { en: "The Philosophy", ja: "フィロソフィー" },
@@ -136,54 +115,6 @@ export const content = {
     },
     visualLabel: { en: "Lifestyle photography", ja: "ライフスタイル写真" },
   },
-  event: {
-    badge: { en: "Next Event", ja: "次のイベント" },
-    headingHtml: { en: "Next<br/>Event", ja: "次のイベント" },
-    name: {
-      en: "Fourth Place Tokyo × EnPadel Collab",
-      ja: "Fourth Place Tokyo × EnPadel コラボ",
-    },
-    meta: {
-      eventName: {
-        label: { en: "Event Name", ja: "イベント名" },
-        value: {
-          en: "Fourth Place Tokyo × EnPadel",
-          ja: "Fourth Place Tokyo × EnPadel",
-        },
-      },
-      date: {
-        label: { en: "Date", ja: "日時" },
-        value: { en: "November 8th, 2026", ja: "2026年11月8日" },
-      },
-      location: {
-        label: { en: "Location", ja: "場所" },
-        value: {
-          en: "Padel Tokyo Nerima (パデル東京練馬)",
-          ja: "パデル東京練馬",
-        },
-      },
-    },
-    desc: {
-      en: "A curated experience blending padel, music, and community. Designed for people who value meaningful encounters: an afternoon of sport followed by an evening of connection.",
-      ja: "パデル、音楽、コミュニティが融合した特別な体験。意味ある出会いを大切にする方のために設計された、スポーツの午後とつながりの夜。",
-    },
-    igCta: {
-      en: "Follow us for updates",
-      ja: "Instagramでフォローして更新情報をチェック",
-    },
-    collab: {
-      en: "For collaborations and partnerships, feel free to reach out.",
-      ja: "コラボレーション・パートナーシップに関するお問い合わせはお気軽にご連絡ください。",
-    },
-    visualLabel: { en: "Event photography", ja: "イベント写真" },
-    floater: {
-      label: { en: "Atmosphere", ja: "雰囲気" },
-      text: {
-        en: "Sport, music & community",
-        ja: "スポーツ、音楽、コミュニティ",
-      },
-    },
-  },
   sponsors: {
     label: { en: "Partners", ja: "パートナー" },
     heading: { en: "Made Possible by", ja: "Made Possible by" },
@@ -201,7 +132,7 @@ export const content = {
       ja: "EnPadel ローンチセッション",
     },
     captionLoc: { en: "Tokyo · 2026", ja: "東京・2026" },
-    cta: { en: "Join the Next Event", ja: "次のイベントに参加" },
+    cta: { en: "Follow for Upcoming Events", ja: "次回イベント情報をフォロー" },
     modalClose: { en: "Close", ja: "閉じる" },
   },
   ig: {
@@ -276,7 +207,6 @@ export const content = {
     navLinks: {
       padel: { en: "What is Padel", ja: "パデルとは" },
       who: { en: "Who We Are", ja: "私たちについて" },
-      events: { en: "Events", ja: "イベント" },
       pastEvents: { en: "Past Events", ja: "過去のイベント" },
       contact: { en: "Contact", ja: "お問い合わせ" },
     },

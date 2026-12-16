@@ -705,7 +705,6 @@ h2 {
 .concept-section,
 .padel-section,
 .who-section,
-.event-section,
 .sponsors-section,
 .past-section,
 .contact-section { padding: clamp(6rem, 12vh, 10rem) 5vw; }
@@ -714,7 +713,6 @@ h2 {
 .concept-section { background: var(--green-deep); }
 .padel-section   { background: var(--cream); }
 .who-section     { background: var(--cream-dark); overflow-x: hidden; }
-.event-section   { background: var(--green); }
 .sponsors-section { background: var(--cream); }
 .past-section    { background: var(--green-deep); }
 .ig-section      { background: var(--cream-dark); }
@@ -895,104 +893,8 @@ picture { display: contents; }
    rather than a boxed-in column. */
 .who-reel { margin: 4rem -5vw 0; }
 
-/* ─── NEXT EVENT ─────────────────────────────── */
-.event-wrap { max-width: 1200px; margin: 0 auto; }
-.event-top { align-items: start; }
-.ev-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: var(--t-label);
-  letter-spacing: var(--tr-label);
-  text-transform: uppercase;
-  color: var(--gold-light);
-  border: 1px solid rgba(184,154,106,0.35);
-  padding: 0.5rem 0.95rem;
-  margin-bottom: 2rem;
-}
-.ev-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); animation: pulse 2.2s infinite; }
-.event-wrap h2 { color: var(--cream); margin-bottom: 1.2rem; }
-.ev-name {
-  font-family: var(--stack-display);
-  font-style: italic;
-  font-size: var(--t-lead);
-  line-height: 1.6;
-  color: rgba(245,243,239,0.8);
-  margin-bottom: 1.4rem;
-}
-.ev-desc { font-size: var(--t-body); line-height: 1.9; color: rgba(245,243,239,0.78); max-width: 34rem; }
-
-.ev-meta { display: block; }
-.ev-meta-item {
-  display: grid;
-  grid-template-columns: minmax(6rem, 8rem) minmax(0, 1fr);
-  gap: 1rem;
-  padding: 1.2rem 0;
-  border-bottom: 1px solid var(--rule-green);
-}
-.ev-meta-item:first-child { border-top: 1px solid var(--rule-green); }
-.ev-meta-item label {
-  font-size: var(--t-label);
-  letter-spacing: var(--tr-label);
-  text-transform: uppercase;
-  color: rgba(245,243,239,0.65);
-  line-height: 1.9;
-}
-.ev-meta-item p { font-family: var(--stack-display); font-size: 1.3rem; line-height: 1.5; color: var(--cream); }
-.ev-location-link {
-  color: var(--cream);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(245,243,239,0.3);
-  transition: border-color 0.3s;
-}
-.ev-location-link:hover { border-bottom-color: var(--gold); }
-
-.ev-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem 2.2rem; margin-top: 2.2rem; }
-.ev-ig-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-size: var(--t-label);
-  letter-spacing: var(--tr-label);
-  text-transform: uppercase;
-  color: var(--cream);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(245,243,239,0.25);
-  padding-bottom: 0.3rem;
-  transition: color 0.25s, border-color 0.25s;
-}
-.ev-ig-cta:hover { color: var(--gold-light); border-color: var(--gold); }
-.ev-collab { margin-top: 1.8rem; font-size: var(--t-small); font-style: italic; line-height: 1.7; color: rgba(245,243,239,0.65); }
-
-.ev-visual { position: relative; margin-top: 4rem; }
-.ev-photo-frame { position: relative; width: 100%; aspect-ratio: 16 / 8; max-height: 70vh; border-radius: 2px; overflow: hidden; }
-.ev-photo { width: 100%; height: 100%; object-fit: cover; }
-.ev-photo-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(200deg, transparent 52%, rgba(2,26,19,0.35));
-}
-.ev-floater {
-  position: absolute;
-  right: 1.6rem; bottom: 1.6rem;
-  background: var(--cream);
-  padding: 1.6rem 1.9rem;
-  max-width: 260px;
-  z-index: 2;
-}
-.ev-floater-label {
-  font-size: var(--t-label);
-  letter-spacing: var(--tr-label);
-  text-transform: uppercase;
-  color: var(--green-mid);
-  margin-bottom: 0.5rem;
-}
-.ev-floater-text { font-family: var(--stack-display); font-style: italic; font-size: 1.2rem; line-height: 1.5; color: var(--green); }
-
 /* ─── SPONSORS ───────────────────────────────── */
-/* A cream band of its own between the two green sections. The logos are
+/* A cream band of its own before the green archive section. The logos are
    inked in the site green (see public/sponsors) so they read on cream. */
 .sponsors-wrap { max-width: 1200px; margin: 0 auto; }
 .sponsors-head { margin-bottom: clamp(2.5rem, 5vh, 4rem); }
@@ -1324,7 +1226,6 @@ footer { background: var(--footer); padding: 5rem 5vw 3rem; }
 /* ─── KEYFRAMES ──────────────────────────────── */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes pulse  { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
 @keyframes spin   { to { transform: rotate(360deg); } }
 
 /* ─── JAPANESE ────────────────────────────────── */
@@ -1347,7 +1248,6 @@ html:lang(ja) {
 :lang(ja) h1, :lang(ja) h2, :lang(ja) h3 { letter-spacing: 0.01em; line-height: 1.35; }
 :lang(ja) .concept-body,
 :lang(ja) .who-body-en,
-:lang(ja) .ev-desc,
 :lang(ja) .contact-intro,
 :lang(ja) .fc p { line-height: 1.95; }
 
@@ -1364,9 +1264,6 @@ html:lang(ja) {
 :lang(ja) .concept-highlight,
 :lang(ja) .padel-lead,
 :lang(ja) .who-tagline,
-:lang(ja) .ev-name,
-:lang(ja) .ev-collab,
-:lang(ja) .ev-floater-text,
 :lang(ja) .past-caption-name,
 :lang(ja) .ig-handle,
 :lang(ja) .form-note {
@@ -1387,10 +1284,6 @@ html:lang(ja) {
 :lang(ja) .section-label,
 :lang(ja) .padel-index,
 :lang(ja) .pm-label,
-:lang(ja) .ev-badge,
-:lang(ja) .ev-meta-item label,
-:lang(ja) .ev-floater-label,
-:lang(ja) .ev-ig-cta,
 :lang(ja) .past-caption-loc,
 :lang(ja) .contact-email-label,
 :lang(ja) .form-field label,
@@ -1419,7 +1312,6 @@ html:lang(ja) {
   .concept-section,
   .padel-section,
   .who-section,
-  .event-section,
   .sponsors-section,
   .past-section,
   .contact-section { padding: clamp(4.5rem, 10vh, 6rem) 6vw; }
@@ -1430,7 +1322,7 @@ html:lang(ja) {
 
   h2 { font-size: clamp(2.6rem, 11vw, 4rem); }
   .ig-headline { font-size: clamp(2.2rem, 9vw, 3rem); }
-  .concept-body, .who-body-en, .ev-desc, .contact-intro, .fc p { max-width: 34rem; }
+  .concept-body, .who-body-en, .contact-intro, .fc p { max-width: 34rem; }
 
   /* Stacking order: copy first, photo after — except Concept and Past, where
      the image leads. */
@@ -1450,19 +1342,6 @@ html:lang(ja) {
   /* Full-bleed reel: it is a strip, and a strip should touch both edges. */
   .who-reel { margin: 3rem -6vw 0; }
   .marquee-print img { height: clamp(180px, 26vh, 240px); }
-
-  /* The definition list still fits two columns at 390px. */
-  .ev-meta-item { grid-template-columns: minmax(6rem, 8rem) minmax(0, 1fr); }
-  .ev-cta-row > .btn-cream { flex: 1 1 100%; }
-  .ev-visual { margin-top: 2.5rem; }
-  .ev-photo-frame { aspect-ratio: 4 / 3; }
-  /* The card becomes a caption under the photo instead of covering it. */
-  .ev-floater {
-    position: static;
-    max-width: none;
-    margin-top: 1rem;
-    padding: 1.3rem 1.5rem;
-  }
 
   .past-ratio { width: min(100%, 360px); }
   .past-copy { gap: 1.8rem; }
@@ -1742,7 +1621,6 @@ nav:not(.scrolled) *:focus-visible {
 .btn-green:active,
 .btn-outline-cream:active,
 .svh-cta:active,
-.ev-ig-cta:active,
 .ig-link:active {
   transform: scale(0.98);
 }

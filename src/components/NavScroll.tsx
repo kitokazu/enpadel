@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const SECTION_IDS = ["padel", "who", "event", "contact"];
+const SECTION_IDS = ["padel", "who", "past", "contact"];
 
 export default function NavScroll() {
   useEffect(() => {

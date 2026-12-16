@@ -72,7 +72,7 @@ export default function MobileMenu({ locale }: { locale: Locale }) {
               <a href="#who" onClick={close}>{t(c.nav.links.who, locale)}</a>
             </li>
             <li className="mn-item d3">
-              <a href="#event" onClick={close}>{t(c.nav.links.events, locale)}</a>
+              <a href="#past" onClick={close}>{t(c.nav.links.events, locale)}</a>
             </li>
             <li className="mn-item d4">
               <a href="#contact" onClick={close}>{t(c.nav.links.contact, locale)}</a>
