@@ -127,11 +127,30 @@ export const content = {
     phLabel: { en: "Moments", ja: "イベントレポート" },
     phTitle: { en: "EnPadel Launch Session", ja: "EnPadel ローンチセッション" },
     phSub: { en: "Tokyo", ja: "東京" },
-    captionName: {
-      en: "EnPadel Launch Session",
-      ja: "EnPadel ローンチセッション",
-    },
-    captionLoc: { en: "Tokyo · 2026", ja: "東京・2026" },
+    /* Newest first. */
+    events: [
+      {
+        name: {
+          en: "Fourth Place Tokyo × EnPadel",
+          ja: "Fourth Place Tokyo × EnPadel",
+        },
+        desc: {
+          en: "A curated experience blending padel, music, and community.",
+          ja: "パデル、音楽、コミュニティが融合した特別な体験。",
+        },
+        loc: {
+          en: "Padel Tokyo Nerima · Nov 8, 2026",
+          ja: "パデル東京練馬・2026年11月8日",
+        },
+      },
+      {
+        name: {
+          en: "EnPadel Launch Session",
+          ja: "EnPadel ローンチセッション",
+        },
+        loc: { en: "Tokyo · 2026", ja: "東京・2026" },
+      },
+    ],
     cta: { en: "Follow for Upcoming Events", ja: "次回イベント情報をフォロー" },
     modalClose: { en: "Close", ja: "閉じる" },
   },

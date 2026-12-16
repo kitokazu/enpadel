@@ -945,6 +945,7 @@ picture { display: contents; }
 .past-copy { display: flex; flex-direction: column; gap: 2.4rem; align-items: flex-start; }
 .past-section .section-label { color: var(--gold-light); }
 .past-section h2 { color: var(--cream); }
+.past-list { list-style: none; width: 100%; display: flex; flex-direction: column; gap: 1.6rem; }
 .past-caption { border-top: 1px solid var(--rule-green); padding-top: 1.6rem; width: 100%; }
 .past-caption-name {
   display: block;
@@ -954,6 +955,13 @@ picture { display: contents; }
   line-height: 1.6;
   color: rgba(245,243,239,0.9);
   margin-bottom: 0.35rem;
+}
+.past-caption-desc {
+  font-size: var(--t-small);
+  line-height: 1.7;
+  color: rgba(245,243,239,0.72);
+  max-width: 30rem;
+  margin-bottom: 0.6rem;
 }
 .past-caption-loc {
   font-size: var(--t-label);

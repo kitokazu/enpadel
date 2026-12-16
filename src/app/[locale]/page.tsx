@@ -276,10 +276,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               {label(t(c.past.label, locale))}
               <Heading html={t(c.past.heading, locale)} />
             </div>
-            <div className="past-caption" data-pop="">
-              <span className="past-caption-name">{t(c.past.captionName, locale)}</span>
-              <span className="past-caption-loc">{t(c.past.captionLoc, locale)}</span>
-            </div>
+            <ul className="past-list" data-stagger="">
+              {c.past.events.map((ev) => (
+                <li className="past-caption" key={ev.name.en}>
+                  <span className="past-caption-name">{t(ev.name, locale)}</span>
+                  {"desc" in ev && <p className="past-caption-desc">{t(ev.desc, locale)}</p>}
+                  <span className="past-caption-loc">{t(ev.loc, locale)}</span>
+                </li>
+              ))}
+            </ul>
             <a
               href="https://instagram.com/enpadel"
               className="btn-outline-cream"
