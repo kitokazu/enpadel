@@ -234,40 +234,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      {/* ─── SPONSORS ─── */}
-      <section className="sponsors-section" id="sponsors">
-        <div className="sponsors-wrap">
-          <div className="sponsors-head">
-            {label(t(c.sponsors.label, locale))}
-            <Heading html={t(c.sponsors.heading, locale)} />
-          </div>
-          {[
-            { label: t(c.sponsors.sponsors, locale), logos: SPONSORS, tier: "lead" },
-            { label: t(c.sponsors.partners, locale), logos: PARTNERS, tier: "support" },
-          ].map((row) => (
-            <div className={`sp-row sp-${row.tier}`} key={row.tier}>
-              <p className="sp-label" data-pop="">{row.label}</p>
-              <ul className="sp-logos" data-stagger="">
-                {row.logos.map((logo) => (
-                  <li key={logo.src}>
-                    {/* Width scales with the square root of the aspect ratio, so a
-                        wide wordmark and a square crest cover about the same area. */}
-                    <Image
-                      src={logo.src}
-                      alt={logo.name}
-                      width={logo.w}
-                      height={logo.h}
-                      sizes="240px"
-                      style={{ width: `calc(var(--sp-size) * ${Math.sqrt(logo.w / logo.h).toFixed(3)})` }}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* ─── PAST EVENTS ─── */}
       <section className="past-section" id="past">
         <div className="past-wrap">
@@ -282,6 +248,34 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                   <span className="past-caption-name">{t(ev.name, locale)}</span>
                   {"desc" in ev && <p className="past-caption-desc">{t(ev.desc, locale)}</p>}
                   <span className="past-caption-loc">{t(ev.loc, locale)}</span>
+                  {"sponsored" in ev && (
+                    <div className="past-sponsors">
+                      {[
+                        { label: t(c.sponsors.sponsors, locale), logos: SPONSORS, tier: "lead" },
+                        { label: t(c.sponsors.partners, locale), logos: PARTNERS, tier: "support" },
+                      ].map((row) => (
+                        <div className={`sp-row sp-${row.tier}`} key={row.tier}>
+                          <p className="sp-label">{row.label}</p>
+                          <ul className="sp-logos">
+                            {row.logos.map((logo) => (
+                              <li key={logo.src}>
+                                {/* Width scales with the square root of the aspect ratio, so a
+                                    wide wordmark and a square crest cover about the same area. */}
+                                <Image
+                                  src={logo.src}
+                                  alt={logo.name}
+                                  width={logo.w}
+                                  height={logo.h}
+                                  sizes="160px"
+                                  style={{ width: `calc(var(--sp-size) * ${Math.sqrt(logo.w / logo.h).toFixed(3)})` }}
+                                />
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>

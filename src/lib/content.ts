@@ -116,8 +116,6 @@ export const content = {
     visualLabel: { en: "Lifestyle photography", ja: "ライフスタイル写真" },
   },
   sponsors: {
-    label: { en: "Partners", ja: "パートナー" },
-    heading: { en: "Made Possible by", ja: "Made Possible by" },
     sponsors: { en: "Sponsors", ja: "Sponsors" },
     partners: { en: "Supporting Partners", ja: "Supporting Partners" },
   },
@@ -142,6 +140,7 @@ export const content = {
           en: "Padel Tokyo Nerima · Nov 8, 2026",
           ja: "パデル東京練馬・2026年11月8日",
         },
+        sponsored: true,
       },
       {
         name: {
